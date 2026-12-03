@@ -1,16 +1,29 @@
-[tool.poetry]
+[project]
 name = "django-q-sentry"
 version = "0.2.0"
-description = "Bringing Sentry error tracking to Django Q"
-authors = ["Christo Goosen <christogoosen@gmail.com>", "Daniel Welch dwelch2102@gmail.com"]
+description = "A Sentry support plugin for Django Q"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [
+    { name = "Daniel Welch", email = "dwelch2102@gmail.com" },
+    { name = "Christo Goosen", email = "christogoosen@gmail.com" },
+]
+keywords = ["django", "django-q", "sentry", "task queue", "error reporting"]
+classifiers = [
+    "Framework :: Django",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = ["sentry-sdk>=3.0.0,<4.0.0"]
 
-[tool.poetry.dependencies]
-python = "^3.7"
-sentry-sdk = ">=3.0.0,<4.0.0"
-
-
-[tool.poetry.dev-dependencies]
+[project.urls]
+Repository = "https://github.com/WyzPlan/django-q-sentry"
 
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""

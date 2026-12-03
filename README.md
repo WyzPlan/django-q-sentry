@@ -3,7 +3,7 @@
 
 A [Django Q](https://github.com/Koed00/django-q/) Error Reporter plugin adding Sentry support.
 
-Version 0.2.0 requires `sentry-sdk>=3.0.0,<4.0.0`. If you are still on sentry-sdk 2.x, see [Upgrading from sentry-sdk 2.x](#upgrading-from-sentry-sdk-2x) before upgrading.
+Version 0.2.0 requires Python 3.10+ and `sentry-sdk>=3.0.0,<4.0.0`. If you are still on sentry-sdk 2.x, see [Upgrading from sentry-sdk 2.x](#upgrading-from-sentry-sdk-2x) before upgrading.
 
 ### Installation
 
@@ -17,6 +17,12 @@ Or add the same line to `requirements.txt`:
 
 ```
 django-q-sentry @ git+https://github.com/WyzPlan/django-q-sentry.git@master
+```
+
+Or, with [uv](https://docs.astral.sh/uv/):
+
+```
+$ uv add "django-q-sentry @ git+https://github.com/WyzPlan/django-q-sentry.git@master"
 ```
 
 To get reproducible installs, replace `@master` with a tag or commit SHA.
@@ -86,3 +92,15 @@ The denylist only matches top-level variable names, so it filters the task funct
 #### Logging
 
 The sentry-sdk 3.0 logging integration is no longer enabled by default, and no longer creates events from log records by default. This plugin still keeps the `django-q` and `django_q` loggers from creating duplicate Sentry events if you enable it with `event_level` set. Their log lines can still reach Sentry Logs.
+
+### Development
+
+This project is managed with [uv](https://docs.astral.sh/uv/).
+
+```
+$ uv sync                     # create .venv and install the package and its dependencies
+$ uv build                    # build the sdist and wheel into dist/
+$ uv version --bump patch     # bump the version (patch, minor or major) in pyproject.toml
+```
+
+The version lives only in `pyproject.toml`; `django_q_sentry.VERSION` reads it from the installed package metadata.
