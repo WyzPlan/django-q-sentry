@@ -2,17 +2,13 @@ import sys
 import traceback
 
 import sentry_sdk
-from sentry_sdk.integrations import logging as sentry_logging
+from sentry_sdk.integrations.logging import ignore_logger_for_events
 
 # Important to not log the logger.error messages from django-q
-# We only want to catch the exceptions, not the logger
-# sentry-sdk 3 renamed ignore_logger to ignore_logger_for_events and reused
-# the old name for Sentry Logs.
-ignore_logger = getattr(
-    sentry_logging, 'ignore_logger_for_events', sentry_logging.ignore_logger
-)
-ignore_logger('django-q')
-ignore_logger('django_q')
+# We only want to catch the exceptions, not the logger.
+# (In sentry-sdk 3, `ignore_logger` only affects Sentry Logs, not events.)
+ignore_logger_for_events('django-q')
+ignore_logger_for_events('django_q')
 
 
 def return_task_from_stack(tb) -> dict:

@@ -12,7 +12,7 @@ setup(
     author_email='dwelch2102@gmail.com, christogoosen@gmail.com',
     keywords='django distributed task queue worker scheduler cron redis disque ironmq sqs orm mongodb multiprocessing sentry',
     packages=find_packages(include=['django-q-sentry'], exclude=['.venv', 'dist','build', 'django-q-sentry*egg-info']),
-    install_requires=['sentry-sdk>=2.0.0'],
+    install_requires=['sentry-sdk>=3.0.0,<4.0.0'],
     url='https://django-q.readthedocs.org',
     license='MIT',
     description='A Sentry support plugin for Django Q',

@@ -1,12 +1,12 @@
 [tool.poetry]
 name = "django-q-sentry"
-version = "0.1.7"
+version = "0.2.0"
 description = "Bringing Sentry error tracking to Django Q"
 authors = ["Christo Goosen <christogoosen@gmail.com>", "Daniel Welch dwelch2102@gmail.com"]
 
 [tool.poetry.dependencies]
 python = "^3.7"
-sentry-sdk = ">=2.0.0"
+sentry-sdk = ">=3.0.0,<4.0.0"
 
 
 [tool.poetry.dev-dependencies]
