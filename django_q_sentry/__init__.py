@@ -1,3 +1,5 @@
+from importlib.metadata import version
+
 from .sentry import Sentry
 
-VERSION = "0.2.0"
+VERSION = version("django-q-sentry")
